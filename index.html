@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111c3b" />
+    <title>SkyCast | Live Weather</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <div class="brand">☀ <span>SkyCast</span></div>
+        <span class="badge">LIVE WEATHER</span>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">YOUR DAILY FORECAST</p>
+        <h1>Weather, made <em>simple.</em></h1>
+        <p>Explore the forecast anywhere in the world.</p>
+      </section>
+      <form id="searchForm" class="search">
+        <label for="city" class="sr">Search city</label
+        ><input
+          id="city"
+          placeholder="Search city e.g. Bhopal"
+          autocomplete="off"
+          required
+          maxlength="80"
+        /><button type="submit">Search →</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">
+        Loading Bhopal weather...
+      </p>
+      <section class="current card" id="current" hidden>
+        <div>
+          <p class="eyebrow" id="location"></p>
+          <p id="date"></p>
+          <div class="temperature">
+            <span id="icon" aria-hidden="true">☀️</span
+            ><strong id="temp"></strong>
+          </div>
+          <h2 id="condition"></h2>
+          <p id="feels"></p>
+        </div>
+        <div class="metrics">
+          <div><span>💧 Humidity</span><strong id="humidity"></strong></div>
+          <div><span>💨 Wind</span><strong id="wind"></strong></div>
+          <div><span>🌧 Rain</span><strong id="rain"></strong></div>
+        </div>
+      </section>
+      <section id="forecastSection" hidden>
+        <h2 class="sectionTitle">Next 5 days</h2>
+        <div id="forecast" class="forecast"></div>
+      </section>
+      <footer>
+        Weather data by
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open-Meteo</a
+        >
+        · Built with HTML, CSS & JavaScript
+      </footer>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>
